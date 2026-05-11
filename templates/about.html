@@ -1,53 +1,154 @@
 {% extends "layout.html" %}
 {% block content %}
-<div class="container py-5">
-    <h1 class="text-center mb-5">About FANS OASIS</h1>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --school-navy: #002147; /* Matches the dark shield */
+        --school-green: #2E7D32; /* Matches the leaves */
+        --school-gold: #FFD700;  /* Matches the star */
+        --font-main: 'Quicksand', sans-serif;
+        --font-heading: 'Fredoka', sans-serif;
+    }
+
+    body { font-family: var(--font-main); color: #333; }
+    h1, h2, h3, h4, .navbar-brand { font-family: var(--font-heading); }
+
+    .text-primary { color: var(--school-navy) !important; }
+    .bg-school-green { background-color: var(--school-green) !important; }
     
-    <section class="mb-5">
-        <h2>Our Mission</h2>
-        <p class="lead">To provide a nurturing and creative environment where little learners can grow into bright futures.</p>
-    </section>
+    /* Modern Glassmorphism Card */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        border-radius: 25px;
+        border: 2px solid rgba(46, 125, 50, 0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .glass-card:hover { transform: scale(1.03); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
 
-    <section class="mb-5">
-        <h2>Meet Our Leadership</h2>
-        <div class="row">
-            {% for person in leaders %}
-            <div class="col-md-4 mb-4">
-                <div class="card h-100 shadow-sm">
-                    {% if person.image_file %}
-                    <img src="{{ url_for('static', filename='uploads/' + person.image_file) }}" class="card-img-top" alt="{{ person.name }}">
-                    {% else %}
-                    <img src="{{ url_for('static', filename='image/default.jpg') }}" class="card-img-top" alt="Default">
-                    {% endif %}
-                    <div class="card-body text-center">
-                        <h5 class="card-title">{{ person.name }}</h5>
-                        <p class="card-text text-muted">{{ person.role }}</p>
+    /* Scroll Animation */
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.9s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* Custom Navigation Tabs */
+    .nav-pills .nav-link { color: var(--school-navy); font-weight: 700; border-radius: 50px; }
+    .nav-pills .nav-link.active { background-color: var(--school-green); color: white; box-shadow: 0 4px 15px rgba(46,125,50,0.3); }
+
+    .profile-img {
+        width: 160px; height: 160px; object-fit: cover;
+        border-radius: 50%; border: 6px solid white;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .pillar-icon { color: var(--school-gold); font-size: 1.2rem; margin-right: 10px; }
+</style>
+
+<div class="container my-5">
+    
+    <div class="text-center mb-5 reveal">
+        <h1 class="display-3 text-primary fw-bold">About FANS OASIS</h1>
+        <p class="lead fs-4" style="color: var(--school-green); font-weight: 600;">Little Learners. Big Dreams. Bright Futures.</p>
+    </div>
+
+    <div class="row align-items-center mb-5 reveal">
+        <div class="col-lg-7">
+            <h2 class="h1 mb-4" style="border-left: 8px solid var(--school-gold); padding-left: 20px;">Welcome to Our Community</h2>
+            <p class="fs-5">
+                At <strong>FANS OASIS School of Innovation & Excellence</strong>, we are a vibrant learning community where young minds blossom and creativity thrives. 
+                Our dedicated team is committed to creating a <strong>safe, inclusive, and stimulating</strong> environment.
+            </p>
+            
+            <div class="bg-light p-4 rounded-4 border-start border-4 border-success shadow-sm my-4">
+                <h3 class="h4 text-primary">Our Mission</h3>
+                <p class="mb-0">To provide a nurturing preschool experience that fosters emotional, intellectual, and physical development through play-based and purposeful learning.</p>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <img src="{{ url_for('static', filename='image/K-2-1.jpeg') }}" class="img-fluid rounded-5 shadow-lg border border-5 border-white">
+        </div>
+    </div>
+
+    <hr class="my-5 opacity-25">
+
+    <div class="reveal">
+        <h2 class="text-center mb-5 display-5 fw-bold text-primary">Our Growing Family</h2>
+        
+        <ul class="nav nav-pills justify-content-center mb-5 bg-white p-2 rounded-pill shadow-sm" style="width: fit-content; margin: 0 auto;">
+            <li class="nav-item">
+                <button class="nav-link active px-5" id="leaders-tab" data-bs-toggle="pill" data-bs-target="#leaders" type="button">School Leaders</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link px-5" id="teachers-tab" data-bs-toggle="pill" data-bs-target="#teachers" type="button">Our Educators</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="staffTabContent">
+            <div class="tab-pane fade show active" id="leaders" role="tabpanel">
+                <div class="row g-4 justify-content-center">
+                    {% for leader in leaders %}
+                    <div class="col-md-4 text-center">
+                        <div class="glass-card p-4 h-100">
+                            <img src="{{ url_for('static', filename='uploads/' + leader.image_file) }}" class="profile-img mb-3">
+                            <h4 class="text-primary">{{ leader.name }}</h4>
+                            <span class="badge rounded-pill bg-school-green px-3 py-2">{{ leader.role }}</span>
+                        </div>
                     </div>
+                    {% endfor %}
                 </div>
             </div>
-            {% endfor %}
-        </div>
-    </section>
 
-    <section class="mb-5">
-        <h2>Our Teachers</h2>
-        <div class="row">
-            {% for person in teachers %}
-            <div class="col-md-3 mb-4">
-                <div class="card h-100 shadow-sm border-0">
-                    {% if person.image_file %}
-                    <img src="{{ url_for('static', filename='uploads/' + person.image_file) }}" class="card-img-top rounded-circle p-3" alt="{{ person.name }}">
-                    {% else %}
-                    <img src="{{ url_for('static', filename='image/default.jpg') }}" class="card-img-top rounded-circle p-3" alt="Default">
-                    {% endif %}
-                    <div class="card-body text-center">
-                        <h5 class="card-title">{{ person.name }}</h5>
-                        <p class="card-text small">{{ person.role }}</p>
+            <div class="tab-pane fade" id="teachers" role="tabpanel">
+                <div class="row g-4">
+                    {% for teacher in teachers %}
+                    <div class="col-md-3 text-center">
+                        <div class="glass-card p-3 h-100">
+                            <img src="{{ url_for('static', filename='uploads/' + teacher.image_file) }}" class="profile-img mb-3 shadow-sm">
+                            <h5 class="fw-bold">{{ teacher.name }}</h5>
+                            <p class="text-muted small">Specialized Educator</p>
+                        </div>
                     </div>
+                    {% endfor %}
                 </div>
             </div>
-            {% endfor %}
         </div>
-    </section>
+    </div>
+
+    <div class="row mt-5 pt-5 reveal text-center">
+        <div class="col-12"><h2 class="text-primary mb-4 fw-bold">Our Core Pillars</h2></div>
+        <div class="col-md-4 mb-3">
+            <div class="p-4 glass-card h-100">
+                <span class="pillar-icon">❤</span>
+                <h5 class="fw-bold">Loving & Caring</h5>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="p-4 glass-card h-100" style="border-bottom: 5px solid var(--school-gold);">
+                <span class="pillar-icon">🎓</span>
+                <h5 class="fw-bold">Early Excellence</h5>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="p-4 glass-card h-100">
+                <span class="pillar-icon">🎨</span>
+                <h5 class="fw-bold">Play-Based</h5>
+            </div>
+        </div>
+    </div>
 </div>
+
+<script>
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            if (elementTop < windowHeight - 100) {
+                reveals[i].classList.add("active");
+            }
+        }
+    }
+    window.addEventListener("scroll", reveal);
+    window.addEventListener("load", reveal);
+</script>
 {% endblock %}

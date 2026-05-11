@@ -1,0 +1,11 @@
+# Ignore the database and local environment
+instance/
+site.db
+__pycache__/
+*.pyc
+
+# Ignore uploaded files (optional: keep if you want demo images)
+static/uploads/*
+
+# Ignore environment variables
+.env
