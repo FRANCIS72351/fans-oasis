@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container my-5">
+    <div class="text-center mb-5 reveal">
+        <h1 class="display-4 fw-bold text-primary">Admission Portal</h1>
+        <p class="lead">Begin your child's journey of innovation at FANS OASIS.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 p-4 p-md-5" style="border-radius: 30px;">
+                <form id="admissionForm" method="POST" action="{{ url_for('submit_admission') }}">
+                    
+                    <div class="step-section mb-5">
+                        <h3 class="fw-bold text-navy mb-4"><span class="badge bg-primary me-2">1</span> Instant Eligibility Check</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Child's Age (Years)</label>
+                                <input type="number" name="age" id="ageInput" class="form-control rounded-pill" placeholder="e.g. 3" required>
+                                <div id="ageFeedback" class="small mt-1"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Immunization Status</label>
+                                <select name="immunization" id="immunoCheck" class="form-select rounded-pill" required>
+                                    <option value="">Select Status</option>
+                                    <option value="yes">Up-to-Date (Ministry of Health)</option>
+                                    <option value="no">Incomplete</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-section mb-5">
+                        <h3 class="fw-bold text-navy mb-4"><span class="badge bg-primary me-2">2</span> Application Form</h3>
+                        <div class="mb-3">
+                            <input type="text" name="parent_name" class="form-control rounded-pill" placeholder="Parent/Guardian Full Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" name="email" class="form-control rounded-pill" placeholder="Email Address" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="tel" name="phone" class="form-control rounded-pill" placeholder="Phone Number (WhatsApp preferred)" required>
+                        </div>
+                    </div>
+
+                    <div id="verificationBox" class="p-4 mb-4 text-center d-none" style="background: #f8f9fa; border-radius: 20px; border: 2px dashed #dee2e6;">
+                        <h5 class="fw-bold" id="statusTitle">Checking Criteria...</h5>
+                        <p class="small mb-0" id="statusText">Please complete the steps above.</p>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn btn-primary w-100 rounded-pill py-3 fw-bold shadow disabled">
+                        Submit Application & Pay Registration Fee
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ageInput = document.getElementById('ageInput');
+    const immunoCheck = document.getElementById('immunoCheck');
+    const verificationBox = document.getElementById('verificationBox');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function verifyInstantly() {
+        const age = parseFloat(ageInput.value);
+        const immuno = immunoCheck.value;
+        
+        verificationBox.classList.remove('d-none');
+
+        if (age >= 0.5 && age <= 5 && immuno === 'yes') {
+            // SUCCESS: AUTOMATIC VERIFICATION
+            verificationBox.style.borderColor = "#28a745";
+            verificationBox.innerHTML = `
+                <h5 class="text-success fw-bold">✅ Verified Instantly!</h5>
+                <p class="small text-muted mb-0">Your child meets the age and health criteria for FANS OASIS.</p>
+            `;
+            submitBtn.classList.remove('disabled');
+            submitBtn.classList.add('btn-success');
+        } else {
+            // FAILED OR INCOMPLETE
+            verificationBox.style.borderColor = "#dc3545";
+            verificationBox.innerHTML = `
+                <h5 class="text-danger fw-bold">❌ Requirement Check</h5>
+                <p class="small text-muted mb-0">Note: We only accept children aged 0.5 - 5 years with full immunization.</p>
+            `;
+            submitBtn.classList.add('disabled');
+        }
+    }
+
+    ageInput.addEventListener('input', verifyInstantly);
+    immunoCheck.addEventListener('change', verifyInstantly);
+</script>
+{% endblock %}

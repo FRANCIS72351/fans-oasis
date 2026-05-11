@@ -1,0 +1,234 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+    :root {
+        --school-navy: #002147;
+        --school-green: #2E7D32;
+        --school-gold: #FFD700;
+    }
+
+    /* Professional, Non-Childish Dashboard Palette */
+    body.admin-body { background-color: #f4f7f6; }
+    .text-navy { color: var(--school-navy); }
+    .bg-navy { background-color: var(--school-navy); color: white; }
+    
+    /* 1. Organize: Section Headings */
+    .dashboard-header {
+        border-bottom: 2px solid #e0e0e0;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+    }
+
+    /* 2. Organized Cards */
+    .dashboard-card {
+        border-radius: 15px;
+        transition: transform 0.2s;
+    }
+    .dashboard-card:hover { transform: translateY(-3px); }
+
+    /* 3. Animating and Rotating Logo Logic */
+    .rotating-logo-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    
+    .rotating-logo {
+        width: 120px;
+        height: auto;
+        /* Matches the green from the logo */
+        filter: drop-shadow(0 0 10px rgba(46, 125, 50, 0.3));
+        animation: logo-rotate 15s linear infinite, logo-float 4s ease-in-out infinite;
+    }
+
+    @keyframes logo-rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    @keyframes logo-float {
+        0%, 100% { transform: rotate(var(--rotation, 0deg)) translateY(0); }
+        50% { transform: rotate(var(--rotation, 0deg)) translateY(-10px); }
+    }
+
+    /* Adjusting float animation to work *with* rotation */
+    .rotating-logo {
+        --rotation: 0deg; /* Initialize variable for float animation */
+    }
+
+    /* Standardized Buttons */
+    .btn-school-green { background-color: var(--school-green); color: white; }
+    .btn-school-green:hover { background-color: #256629; color: white; }
+</style>
+
+<div class="container my-5">
+    
+    <div class="dashboard-header text-center reveal">
+        <h1 class="display-4 fw-bold text-navy">FANS OASIS Dashboard</h1>
+        <p class="lead text-muted">Innovation & Excellence Command Center</p>
+    </div>
+
+    <div class="rotating-logo-container reveal mb-5 shadow-sm">
+        <img src="{{ url_for('static', filename='image/PEWHFSH.png') }}" alt="Rotating Logo" class="rotating-logo">
+    </div>
+
+    <div class="row mb-5 reveal">
+        <div class="col-md-12">
+            <div class="card bg-navy border-0 shadow dashboard-card p-4">
+                <div class="row text-center align-items-center">
+                    <div class="col-md-3 border-end border-secondary">
+                        <h6 class="small text-uppercase opacity-75">Overview</h6>
+                        <h4 class="fw-bold">Stats at a Glance</h4>
+                    </div>
+                    <div class="col-md-3 border-end border-secondary">
+                        <h5 class="small text-uppercase opacity-75">Applications</h5>
+                        <h2 class="fw-bold display-6">{{ admissions|length }}</h2>
+                    </div>
+                    <div class="col-md-3 border-end border-secondary">
+                        <h5 class="small text-uppercase opacity-75">Pending Review</h5>
+                        <h2 class="fw-bold display-6 text-warning">{{ admissions|selectattr('status', 'equalto', 'Pending')|list|length }}</h2>
+                    </div>
+                    <div class="col-md-3">
+                        <h5 class="small text-uppercase opacity-75">Staff Directory</h5>
+                        <h2 class="fw-bold display-6">{{ staff|length }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row reveal g-4">
+        
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4 dashboard-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold text-navy mb-0">Recent Admissions Applications</h3>
+                    <span class="badge bg-light text-dark rounded-pill">{{ admissions|length }} Total</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle table-hover">
+                        <thead class="table-light text-uppercase small fw-bold text-muted">
+                            <tr>
+                                <th>Parent Name</th>
+                                <th>Contact</th>
+                                <th>Child Age</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for app in admissions %}
+                            <tr>
+                                <td><strong>{{ app.parent_name }}</strong></td>
+                                <td class="small">{{ app.email }}<br><span class="text-muted">{{ app.phone }}</span></td>
+                                <td>{{ app.child_age }} yrs</td>
+                                <td>
+                                    <span class="badge rounded-pill {% if app.status == 'Pending' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+                                        {{ app.status }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="{{ url_for('update_admission', id=app.id, status='Approved') }}" class="btn btn-outline-success">Approve</a>
+                                        <a href="{{ url_for('update_admission', id=app.id, status='Rejected') }}" class="btn btn-outline-danger">Reject</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4 dashboard-card mb-4" style="border-left: 5px solid var(--school-green);">
+                <h4 class="text-navy fw-bold mb-4">Quick Add: Team Member</h4>
+                <form action="{{ url_for('admin') }}" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="form_type" value="staff_member"> <div class="mb-3">
+                        <label class="form-label fw-bold small">Full Name</label>
+                        <input type="text" name="name" class="form-control form-control-sm rounded-pill" placeholder="Enter Name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Role Type</label>
+                        <select name="role" class="form-select form-select-sm rounded-pill">
+                            <option value="Leader">School Leader</option>
+                            <option value="Teacher">Educator/Teacher</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Upload Photo</label>
+                        <input type="file" name="image" class="form-control form-control-sm rounded-pill" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="btn btn-school-green w-100 rounded-pill py-2 fw-bold shadow-sm">Save to Directory</button>
+                </form>
+            </div>
+            
+            <div class="card border-0 shadow-sm p-3 dashboard-card bg-light">
+                <h6 class="text-navy fw-bold mb-2 small">Update School Logo</h6>
+                <p class="small text-muted mb-2" style="font-size: 0.8rem;">Upload 'logo.png' (replaces navbar logo).</p>
+                <form action="#" method="POST" enctype="multipart/form-data">
+                    <input type="file" class="form-control form-control-sm mb-2 rounded-pill">
+                    <button class="btn bg-navy btn-sm w-100 rounded-pill">Update Logo</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 reveal mb-5">
+        <div class="col-md-12">
+            <div class="card border-0 shadow p-5 dashboard-card" style="border-top: 5px solid var(--school-gold);">
+                <h3 class="fw-bold text-navy mb-4">Publish Content: News & Innovation</h3>
+                <form action="{{ url_for('admin') }}" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="form_type" value="blog_post"> <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold">Post Title</label>
+                            <input type="text" name="title" class="form-control rounded-pill" placeholder="Enter Title" required>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Post Segment (Destination)</label>
+                            <select name="post_type" class="form-select rounded-pill" required>
+                                <option value="News">📢 School News / Information</option>
+                                <option value="Project">🚀 Student Innovation Project</option>
+                                <option value="InfoSheet">📄 Official Information Sheet (Sidebar)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Content</label>
+                            <textarea name="content" class="form-control rounded-4" rows="5" placeholder="Type or paste content here..." required></textarea>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Feature Image / Document (Optional)</label>
+                            <input type="file" name="file" class="form-control rounded-pill" accept="image/*,.pdf">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn bg-navy btn-lg w-100 rounded-pill py-3 fw-bold mt-4 shadow">Publish to Blog</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const logo = document.querySelector('.rotating-logo');
+    let angle = 0;
+    
+    function animate() {
+        angle += 0.024; // Speed of rotation
+        // Update the custom property for the rotation used in keyframes
+        logo.style.setProperty('--rotation', `${angle}deg`);
+        requestAnimationFrame(animate);
+    }
+    // Optional: Use JS for precise rotation control instead of pure CSS 'linear'
+    // animate(); 
+</script>
+{% endblock %}

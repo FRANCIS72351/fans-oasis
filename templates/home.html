@@ -1,0 +1,152 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<style>
+    :root {
+        --school-navy: #002147;
+        --school-green: #2E7D32;
+        --school-gold: #FFD700;
+        --soft-bg: #f0f9ff;
+    }
+
+    /* --- Animations --- */
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+
+    @keyframes pulse-soft {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-pulse { animation: pulse-soft 4s ease-in-out infinite; }
+
+    /* --- Hero Section Styling --- */
+    .hero-wrapper {
+        background: linear-gradient(135deg, var(--school-navy) 0%, #004080 100%);
+        border-radius: 0 0 50px 50px;
+        padding: 80px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Floating bubbles background effect */
+    .bubble {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        z-index: 1;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-img-frame {
+        border: 10px solid white;
+        border-radius: 30px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease;
+    }
+    .hero-img-frame:hover { transform: rotate(-2deg); }
+
+    /* --- PQC Pillar Cards --- */
+    .pillar-card {
+        border: none;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        background: white;
+        height: 100%;
+    }
+    .pillar-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(46, 125, 50, 0.2);
+    }
+    
+    .icon-circle {
+        width: 80px;
+        height: 80px;
+        line-height: 80px;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+    }
+</style>
+
+<section class="hero-wrapper text-white">
+    <div class="bubble animate-float" style="width: 80px; height: 80px; top: 10%; left: 5%;"></div>
+    <div class="bubble animate-float" style="width: 120px; height: 120px; bottom: 10%; right: 5%; animation-delay: 2s;"></div>
+
+    <div class="container hero-content">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-center text-lg-start reveal">
+                <h1 class="display-3 fw-bold mb-3">
+                    Learn. Explore. <br>
+                    <span style="color: var(--school-gold);">Grow. Shine.</span>
+                </h1>
+                <p class="lead fs-4 mb-4 opacity-90">Little Learners. Big Dreams. Bright Futures.</p>
+                <div class="d-grid d-md-flex gap-3">
+                    <a href="{{ url_for('community') }}" class="btn btn-warning btn-lg rounded-pill px-5 fw-bold shadow">Apply Now</a>
+                    <a href="{{ url_for('about') }}" class="btn btn-outline-light btn-lg rounded-pill px-5">Meet Our Team</a>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0 text-center reveal">
+                <img src="{{ url_for('static', filename='image/K-2-1.jpeg') }}" 
+                     class="img-fluid hero-img-frame animate-pulse" 
+                     alt="Kids learning at FANS OASIS">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background-color: var(--soft-bg);">
+    <div class="container">
+        <div class="text-center mb-5 reveal">
+            <h2 class="fw-bold text-navy">Why Families Choose FANS OASIS</h2>
+            <div class="mx-auto" style="width: 80px; height: 5px; background: var(--school-green); border-radius: 10px;"></div>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-md-4 reveal">
+                <div class="card pillar-card shadow-sm p-4">
+                    <div class="icon-circle bg-primary text-white shadow-sm">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+                    <h3 class="fw-bold text-navy">Loving & Caring</h3>
+                    <p class="text-muted">A safe, happy, and nurturing environment where every child feels at home.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 reveal" style="transition-delay: 0.2s;">
+                <div class="card pillar-card shadow-sm p-4">
+                    <div class="icon-circle bg-success text-white shadow-sm">
+                        <i class="bi bi-puzzle-fill"></i>
+                    </div>
+                    <h3 class="fw-bold text-navy">Play Based</h3>
+                    <p class="text-muted">Hands-on activities and STEM-focused play that makes learning an adventure!</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 reveal" style="transition-delay: 0.4s;">
+                <div class="card pillar-card shadow-sm p-4">
+                    <div class="icon-circle shadow-sm" style="background: var(--school-gold); color: var(--school-navy);">
+                        <i class="bi bi-lightbulb-fill"></i>
+                    </div>
+                    <h3 class="fw-bold text-navy">Creative Minds</h3>
+                    <p class="text-muted">Encouraging imagination, curiosity, and the courage to explore the unknown.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 text-center reveal">
+    <div class="container bg-white shadow p-5" style="border-radius: 40px; border: 3px dashed var(--school-green);">
+        <h2 class="fw-bold text-navy">Ready to Join the Oasis?</h2>
+        <p class="mb-4">Enrollment for the 2026 Academic Year is now open!</p>
+        <a href="{{ url_for('community') }}" class="btn btn-success btn-lg rounded-pill px-5 fw-bold animate-pulse">Start Application</a>
+    </div>
+</section>
+
+{% endblock %}

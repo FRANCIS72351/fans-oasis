@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">About FANS OASIS</h1>
+    
+    <section class="mb-5">
+        <h2>Our Mission</h2>
+        <p class="lead">To provide a nurturing and creative environment where little learners can grow into bright futures.</p>
+    </section>
+
+    <section class="mb-5">
+        <h2>Meet Our Leadership</h2>
+        <div class="row">
+            {% for person in leaders %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if person.image_file %}
+                    <img src="{{ url_for('static', filename='uploads/' + person.image_file) }}" class="card-img-top" alt="{{ person.name }}">
+                    {% else %}
+                    <img src="{{ url_for('static', filename='image/default.jpg') }}" class="card-img-top" alt="Default">
+                    {% endif %}
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ person.name }}</h5>
+                        <p class="card-text text-muted">{{ person.role }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <h2>Our Teachers</h2>
+        <div class="row">
+            {% for person in teachers %}
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    {% if person.image_file %}
+                    <img src="{{ url_for('static', filename='uploads/' + person.image_file) }}" class="card-img-top rounded-circle p-3" alt="{{ person.name }}">
+                    {% else %}
+                    <img src="{{ url_for('static', filename='image/default.jpg') }}" class="card-img-top rounded-circle p-3" alt="Default">
+                    {% endif %}
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ person.name }}</h5>
+                        <p class="card-text small">{{ person.role }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

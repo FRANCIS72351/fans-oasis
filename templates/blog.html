@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container my-5">
+    <div class="text-center mb-5 reveal">
+        <h1 class="display-4 fw-bold text-primary">FANS OASIS Hub</h1>
+        <p class="lead">Exploring Innovation, One Story at a Time.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9">
+            
+            <h2 class="h3 mb-4 text-success border-bottom pb-2">🚀 Innovation Lab: Student Projects</h2>
+            <div class="row g-4 mb-5">
+                {% for post in posts if post.post_type == 'Project' %}
+                <div class="col-md-6">
+                    <div class="glass-card overflow-hidden shadow-sm h-100">
+                        <img src="{{ url_for('static', filename='uploads/' + post.image_file) }}" class="card-img-top" style="height:250px; object-fit:cover;">
+                        <div class="p-3">
+                            <h4 class="fw-bold">{{ post.title }}</h4>
+                            <p class="small text-muted">{{ post.content[:120] }}...</p>
+                            <a href="#" class="btn btn-sm btn-success rounded-pill">View Project</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <h2 class="h3 mb-4 text-primary border-bottom pb-2">📢 School News & Information</h2>
+            <div class="list-group shadow-sm mb-5">
+                {% for post in posts if post.post_type == 'News' %}
+                <div class="list-group-item list-group-item-action p-4 border-0 mb-2 glass-card">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1 fw-bold">{{ post.title }}</h5>
+                        <small class="text-muted">{{ post.date_posted.strftime('%d %b %Y') }}</small>
+                    </div>
+                    <p class="mb-1">{{ post.content[:200] }}...</p>
+                    <small class="text-primary fw-bold">Read Announcement →</small>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card border-0 bg-primary text-white p-4 shadow mb-4" style="border-radius: 20px;">
+                <h4 class="fw-bold h5 mb-3">Quick Resources</h4>
+                <p class="small">Download our latest information sheet, school calendar, and fee structure.</p>
+                
+                {% for post in posts if post.post_type == 'InfoSheet' %}
+                <a href="{{ url_for('static', filename='uploads/' + post.image_file) }}" class="btn btn-gold w-100 fw-bold mb-2" target="_blank">
+                    📄 {{ post.title }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
